@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #faf6f0;
+  color: #1c2b2d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #a8434b;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* paper grain texture, subtle */
+.bg-paper {
+  background-color: #faf6f0;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(28, 43, 45, 0.05) 1px,
+    transparent 0
+  );
+  background-size: 18px 18px;
+}
+
+/* hanko stamp mark */
+.hanko {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1.5px solid #a8434b;
+  border-radius: 9999px;
+  color: #a8434b;
+  font-family: var(--font-shippori), serif;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  transform: rotate(-4deg);
+}
+
+/* departure-board style divider rows */
+.board-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1rem;
+  align-items: baseline;
+  border-bottom: 1px solid #d8cbb8;
+  padding-top: 1.1rem;
+  padding-bottom: 1.1rem;
+}
+
+.board-row:first-child {
+  border-top: 1px solid #d8cbb8;
+}
+
+@media (min-width: 640px) {
+  .board-row {
+    grid-template-columns: auto auto 1fr auto auto;
+  }
+}
+
+.dotted-leader {
+  border-bottom: 1px dotted #d8cbb8;
+  height: 1px;
+  align-self: center;
+}
